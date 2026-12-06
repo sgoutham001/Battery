@@ -1,31 +1,33 @@
 NOTES - Battery Warranty Claims Dashboard
 
-WHAT I BUILT
-- index.html: single file, plain HTML/CSS/JavaScript, no libraries, opens directly in a browser.
-- 15 made-up claims kept in a JavaScript array inside the page.
-- Summary cards (total + New / Inspection / Approved / Rejected). Clicking a card also filters the table.
-- Claims table with search (claim number or serial, case-insensitive) and a status filter.
-- Update flow: New -> Inspection (one button). Inspection -> Approved or Rejected (two buttons,
-  because the task says Approved / Rejected is a decision, not a fixed next step).
-  Approved and Rejected claims are closed and show no button.
-- Cards, table and the "Showing X of Y" line update immediately after every change.
-- proposal.pdf: one-page backend proposal (PostgreSQL on Azure, tables, roles, diagram).
+WHAT I MADE
+I split the dashboard into three separate files so the code is easy to read and each part has its own job. It is plain HTML, CSS and JavaScript with no libraries, so you can just double-click index.html and it opens in the browser (keep the three files in the same folder).
 
-DESIGN CHOICES
-- Table is built with createElement/textContent instead of innerHTML, so data can never inject HTML.
-- One render() function redraws cards and table from the single claims array, so they cannot disagree.
-- Layout works on narrow screens (cards wrap, table scrolls sideways).
+- index.html has the page structure (header, cards area, search box, table).
+- style.css has all the styling: colors, layout, status badges and the phone-sized screen rules.
+- script.js has the logic: the claims data, search, filter and the status updates.
 
-WHAT I WOULD ADD WITH MORE TIME
-- Save changes: connect to the backend from the proposal so updates survive a page refresh
-  (right now a refresh resets the data, as allowed for Part 1).
-- Confirmation step and an Undo for Approve / Reject, plus a reason field for rejections.
-- Claim details panel with history (who changed the status and when).
-- Sorting by column, date range filter and pagination for large numbers of claims.
+- There are 15 made-up claims stored in an array at the top of script.js.
+- At the top there are cards showing the total and how many claims are New, Inspection, Approved and Rejected. If you click a card, the table filters to that status.
+- The table has a search box (works on claim number or serial, doesn't care about capital letters) and a status dropdown.
+- Updating a claim: New goes to Inspection with one button. From Inspection there are two buttons, Approve and Reject, because that step is a decision and not just "next". Once a claim is Approved or Rejected it is closed, so no button is shown.
+- After any change, the cards, the table and the "Showing X of Y" line all refresh straight away.
+- proposal.pdf is a one-page backend plan: PostgreSQL on Azure, the main tables, user roles and a small diagram.
+
+WHY I DID IT THIS WAY
+- HTML, CSS and JavaScript are kept in separate files so each one is easy to find and change.
+- The table is built with createElement and textContent, not innerHTML. That way nothing in the data can ever sneak in as HTML.
+- There is only one claims array and one render() function that redraws the cards and the table, so the two can't show different numbers.
+- It also works on a phone-sized screen. The cards wrap and the table scrolls sideways.
+
+WHAT I'D DO NEXT IF I HAD MORE TIME
+- Save the changes. Right now a refresh puts the data back to the start (fine for Part 1), but the next step is to connect the page to the backend from the proposal.
+- Ask "are you sure?" before Approve/Reject, add an Undo, and let the person type a reason when rejecting.
+- A details panel for each claim showing who changed the status and when.
+- Sorting by column, a date filter, and pages when there are lots of claims.
 - Export to CSV.
-- Login and roles as described in the proposal.
-- Automated tests for the filter and status-change logic.
+- Login and roles, like in the proposal.
+- Some automated tests for the filter and the status change logic.
 
-AI TOOLS USED
-- Claude (Anthropic) was used to help write index.html, proposal.pdf and this file.
-  I reviewed the code and can explain and change it in the interview.
+AI TOOLS I USED
+I used Claude (Anthropic) to help write index.html, style.css, script.js, proposal.pdf and these notes. I went through the code myself and I'm happy to explain it or change it during the interview.

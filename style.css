@@ -21,10 +21,20 @@ body {
   line-height: 1.45;
 }
 header {
-  background: var(--brand);
+  background: linear-gradient(135deg, #08543c 0%, #0b6e4f 55%, #14946b 100%);
   color: #fff;
   padding: 20px 24px;
+  box-shadow: 0 2px 10px rgba(0,0,0,.15);
 }
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.logo { width: 64px; height: 40px; flex-shrink: 0; }
+.brand { font-size: .72rem; font-weight: 700; letter-spacing: .28em; color: #7ee0b5; }
 header h1 { margin: 0; font-size: 1.35rem; font-weight: 650; }
 header p  { margin: 2px 0 0; font-size: .9rem; opacity: .85; }
 main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 48px; }
@@ -131,3 +141,13 @@ button.act:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
 
 .empty { padding: 36px 16px; text-align: center; color: var(--muted); display: none; }
 .footer-note { margin-top: 12px; color: var(--muted); font-size: .85rem; }
+
+.deliverables {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: .9rem;
+}
+.deliverables a { color: var(--brand); font-weight: 600; }
+.deliverables a:hover { color: var(--brand-dark); }
