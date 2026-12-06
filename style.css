@@ -1,0 +1,133 @@
+:root {
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --text: #1b2430;
+  --muted: #6b7686;
+  --border: #e1e6ec;
+  --brand: #0b6e4f;
+  --brand-dark: #08543c;
+
+  --new: #2563eb;        --new-bg: #e8effd;
+  --inspection: #b45309; --inspection-bg: #fdf1dc;
+  --approved: #15803d;   --approved-bg: #e3f5ea;
+  --rejected: #b91c1c;   --rejected-bg: #fbe7e7;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.45;
+}
+header {
+  background: var(--brand);
+  color: #fff;
+  padding: 20px 24px;
+}
+header h1 { margin: 0; font-size: 1.35rem; font-weight: 650; }
+header p  { margin: 2px 0 0; font-size: .9rem; opacity: .85; }
+main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 48px; }
+
+/* Summary cards */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--muted);
+  border-radius: 10px;
+  padding: 14px 16px;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition: box-shadow .15s, transform .15s;
+}
+.card:hover { box-shadow: 0 4px 14px rgba(0,0,0,.08); transform: translateY(-1px); }
+.card:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+.card.active { box-shadow: 0 0 0 2px var(--text) inset; }
+.card .label { font-size: .8rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.card .count { font-size: 2rem; font-weight: 700; line-height: 1.2; }
+.card[data-status="All"]        { border-top-color: var(--text); }
+.card[data-status="New"]        { border-top-color: var(--new); }
+.card[data-status="Inspection"] { border-top-color: var(--inspection); }
+.card[data-status="Approved"]   { border-top-color: var(--approved); }
+.card[data-status="Rejected"]   { border-top-color: var(--rejected); }
+
+/* Toolbar */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.toolbar input, .toolbar select {
+  font: inherit;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+}
+.toolbar input { flex: 1 1 260px; }
+.toolbar input:focus, .toolbar select:focus { outline: 2px solid var(--brand); outline-offset: 1px; }
+
+/* Table */
+.table-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow-x: auto;
+}
+table { width: 100%; border-collapse: collapse; min-width: 760px; }
+th, td { padding: 12px 14px; text-align: left; font-size: .92rem; }
+thead th {
+  background: #f9fafb;
+  color: var(--muted);
+  font-size: .76rem;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  border-bottom: 1px solid var(--border);
+}
+tbody tr + tr td { border-top: 1px solid var(--border); }
+tbody tr:hover { background: #fafbfc; }
+td.mono { font-family: Consolas, "SF Mono", monospace; font-size: .86rem; }
+
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: .8rem;
+  font-weight: 600;
+}
+.badge.New        { color: var(--new);        background: var(--new-bg); }
+.badge.Inspection { color: var(--inspection); background: var(--inspection-bg); }
+.badge.Approved   { color: var(--approved);   background: var(--approved-bg); }
+.badge.Rejected   { color: var(--rejected);   background: var(--rejected-bg); }
+
+.actions { display: flex; gap: 6px; }
+button.act {
+  font: inherit;
+  font-size: .84rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  color: #fff;
+  background: var(--brand);
+}
+button.act:hover { background: var(--brand-dark); }
+button.act.approve { background: var(--approved); }
+button.act.reject  { background: #fff; color: var(--rejected); border-color: var(--rejected); }
+button.act.reject:hover { background: var(--rejected-bg); }
+button.act:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+.done { color: var(--muted); font-size: .85rem; }
+
+.empty { padding: 36px 16px; text-align: center; color: var(--muted); display: none; }
+.footer-note { margin-top: 12px; color: var(--muted); font-size: .85rem; }

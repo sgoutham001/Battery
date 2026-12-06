@@ -1,0 +1,31 @@
+NOTES - Battery Warranty Claims Dashboard
+
+WHAT I BUILT
+- index.html: single file, plain HTML/CSS/JavaScript, no libraries, opens directly in a browser.
+- 15 made-up claims kept in a JavaScript array inside the page.
+- Summary cards (total + New / Inspection / Approved / Rejected). Clicking a card also filters the table.
+- Claims table with search (claim number or serial, case-insensitive) and a status filter.
+- Update flow: New -> Inspection (one button). Inspection -> Approved or Rejected (two buttons,
+  because the task says Approved / Rejected is a decision, not a fixed next step).
+  Approved and Rejected claims are closed and show no button.
+- Cards, table and the "Showing X of Y" line update immediately after every change.
+- proposal.pdf: one-page backend proposal (PostgreSQL on Azure, tables, roles, diagram).
+
+DESIGN CHOICES
+- Table is built with createElement/textContent instead of innerHTML, so data can never inject HTML.
+- One render() function redraws cards and table from the single claims array, so they cannot disagree.
+- Layout works on narrow screens (cards wrap, table scrolls sideways).
+
+WHAT I WOULD ADD WITH MORE TIME
+- Save changes: connect to the backend from the proposal so updates survive a page refresh
+  (right now a refresh resets the data, as allowed for Part 1).
+- Confirmation step and an Undo for Approve / Reject, plus a reason field for rejections.
+- Claim details panel with history (who changed the status and when).
+- Sorting by column, date range filter and pagination for large numbers of claims.
+- Export to CSV.
+- Login and roles as described in the proposal.
+- Automated tests for the filter and status-change logic.
+
+AI TOOLS USED
+- Claude (Anthropic) was used to help write index.html, proposal.pdf and this file.
+  I reviewed the code and can explain and change it in the interview.

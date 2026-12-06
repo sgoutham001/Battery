@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Megamp | Battery Warranty Claims Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Battery Warranty Claims Dashboard</h1>
+  <p>Megamp Industries &middot; Track claims from New to Approved / Rejected</p>
+</header>
+
+<main>
+  <!-- Summary cards: click one to filter the table by that status -->
+  <section class="cards" id="cards" aria-label="Claim summary"></section>
+
+  <section class="toolbar">
+    <input type="search" id="search" placeholder="Search by claim number or serial number..." aria-label="Search claims">
+    <select id="statusFilter" aria-label="Filter by status">
+      <option value="All">All statuses</option>
+      <option>New</option>
+      <option>Inspection</option>
+      <option>Approved</option>
+      <option>Rejected</option>
+    </select>
+  </section>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Claim No</th>
+          <th>Serial</th>
+          <th>Model</th>
+          <th>City</th>
+          <th>Date</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    <div class="empty" id="empty">No claims match your search.</div>
+  </div>
+  <p class="footer-note" id="shown"></p>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
